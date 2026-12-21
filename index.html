@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="অসমীয়া মুছলমান ভাই-ভনীসকলৰ বাবে Islam114 এপ আৰু কুৰআনৰ অসমীয়া লিপ্যন্তৰ।">
-  <meta name="theme-color" content="#102e27">
-  <title>Islam114 · অসমীয়া ইছলামিক পাঠাগাৰ</title>
+  <meta name="theme-color" content="#111a36">
+  <title>Islam114 · Android এপ আৰু অসমীয়া পাঠাগাৰ</title>
+  <link rel="icon" type="image/png" href="islam114-icon.png">
   <script>
-    // Paste your Formspree link between the quotation marks to enable both message forms.
+    // Use a Formspree link here if you want to receive private dua messages.
     const settings = {
       formEndpoint: "",
+      commentsRepository: "azaharapps-786/azaharapps-786.github.io",
+      commentsIssue: 1,
       files: [
         {
           "path": "Islam114_Assamese_Quran_Juz_01-10.pdf",
@@ -49,14 +52,14 @@
 
     :root {
       color-scheme: light;
-      --ink: #17352c;
-      --muted: #50645c;
-      --paper: #faf8f1;
-      --white: #fffef9;
-      --green: #12372c;
-      --deep: #102e27;
-      --line: #dedfd3;
-      --gold: #ebca81;
+      --ink: #182440;
+      --muted: #505b70;
+      --paper: #f6f4ee;
+      --white: #fffefa;
+      --navy: #172442;
+      --deep: #111a36;
+      --line: #e0ded5;
+      --gold: #f2ce80;
       --body: "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -74,62 +77,52 @@
     .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
     .skip { position: fixed; inset: .5rem auto auto .5rem; z-index: 5; padding: .6rem 1rem; background: var(--white); transform: translateY(-160%); }
     .skip:focus { transform: none; }
-    .top { background: var(--white); }
+    .top { background: var(--white); border-bottom: 1px solid #e8e3d8; }
     .top-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand { display: inline-flex; gap: .65rem; align-items: center; font: 700 1.45rem/1 "Outfit", system-ui, sans-serif; text-decoration: none; }
-    .mark, .app-icon { display: grid; place-items: center; color: var(--gold); background: var(--green); }
-    .mark { width: 38px; height: 38px; border-radius: 10px; font-size: 1.15rem; }
+    .mark { width: 38px; height: 38px; border: 1px solid #dedbe3; border-radius: 11px; }
     nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(.65rem, 3vw, 2rem); }
     nav a { text-decoration: none; font-weight: 600; padding-block: .55rem; }
     nav a:hover, .reader-tools a:hover { text-decoration: underline; }
-    .hero { background: radial-gradient(ellipse at 83% 35%, #285443, transparent 56%), var(--deep); color: var(--white); overflow: hidden; }
-    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); align-items: center; gap: 2rem; min-height: 525px; padding-block: 3.5rem; }
-    .hero-copy { position: relative; z-index: 1; }
-    .greeting { color: var(--gold); font-size: clamp(.94rem, 2vw, 1.12rem); font-weight: 600; margin-bottom: 1.35rem; }
-    h1 { font-size: clamp(2.75rem, 6.4vw, 5rem); letter-spacing: -.055em; line-height: 1.16; margin-bottom: 1.4rem; }
-    .hero-intro { color: #e2ebe0; max-width: 40ch; font-size: clamp(1rem, 2vw, 1.18rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+    .hero { background: radial-gradient(ellipse at 80% 18%, #303e69, transparent 59%), var(--deep); color: var(--white); overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+    .greeting { color: var(--gold); font-size: clamp(.94rem, 2vw, 1.1rem); font-weight: 600; margin-bottom: 1rem; }
+    h1 { font: 600 clamp(3.85rem, 10vw, 7.5rem)/.98 "Outfit", system-ui, sans-serif; letter-spacing: -.075em; margin-bottom: .85rem; }
+    .hero-subtitle { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; line-height: 1.35; margin-bottom: .65rem; }
+    .hero-intro { color: #e0e3ee; max-width: 48ch; font-size: clamp(1rem, 2vw, 1.1rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+    .install-link { display: inline-block; margin-top: .8rem; font-size: .95rem; color: #e0e3ee; }
     .button { display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-height: 46px; padding: .62rem .95rem; border: 1px solid transparent; border-radius: .55rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .button:disabled { opacity: .55; cursor: default; }
     .gold { background: var(--gold); color: var(--deep); }
     .gold:hover { background: #ffdfa1; }
-    .light-outline { border-color: #a0b3a6; color: var(--white); }
+    .light-outline { border-color: #abb4d0; color: var(--white); }
     .light-outline:hover { background: #ffffff14; }
-    .solid { background: var(--green); color: var(--white); }
-    .solid:hover { background: #275144; }
-    .outline { background: transparent; border-color: #9aab9f; color: var(--green); }
-    .outline:hover { background: #e9eee6; }
-    .hero-art { min-height: 360px; display: grid; place-items: center; position: relative; isolation: isolate; }
-    .hero-art::before, .hero-art::after { content: ""; position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; }
-    .hero-art::before { background: repeating-linear-gradient(45deg, #d9b96f20 0 1px, transparent 1px 31px), repeating-linear-gradient(-45deg, #d9b96f20 0 1px, transparent 1px 31px); mask-image: radial-gradient(ellipse, #000 25%, transparent 72%); }
-    .hero-art::after { inset: auto 1% 4%; width: 98%; height: 1px; background: linear-gradient(90deg, transparent, #d1ad66, transparent); }
-    .arch { position: relative; width: min(73%, 300px); height: 335px; border: 1px solid #cfaf6b99; border-radius: 50% 50% 4px 4px / 36% 36% 4px 4px; padding: 10px; background: #183e33; box-shadow: 0 0 0 8px #e6c77b10, 0 22px 55px #071b16aa; }
-    .arch-inner { position: relative; width: 100%; height: 100%; overflow: hidden; border: 1px solid #c8a46166; border-radius: inherit; background: radial-gradient(ellipse at 50% 38%, #426351, #102e27 72%); }
-    .large-star, .small-star { position: absolute; color: var(--gold); line-height: 1; }
-    .large-star { font: 400 6rem/1 Georgia, serif; top: 19%; left: 50%; transform: translateX(-50%); text-shadow: 0 0 36px #ffe3a477; }
-    .small-star.a { top: 37%; left: 23%; font-size: 1rem; }
-    .small-star.b { top: 31%; right: 22%; font-size: 1.6rem; }
-    .small-star.c { top: 17%; right: 34%; font-size: .66rem; }
-    .book { position: absolute; width: 70%; left: 15%; bottom: 18%; display: flex; filter: drop-shadow(0 10px 8px #071e17); }
-    .book i { flex: 1; height: 51px; background: repeating-linear-gradient(0deg, #d9bb79 0 1px, #f3dfa6 1px 8px); border: 2px solid #ad8947; box-shadow: 0 5px 0 #927039; }
-    .book i:first-child { transform: skewY(19deg); border-radius: 24% 22% 5% 6%; }
-    .book i:last-child { transform: skewY(-19deg); border-radius: 22% 24% 6% 5%; }
-    .section { padding-block: clamp(2.6rem, 6vw, 5.1rem); }
-    .section-heading { margin-bottom: 1.5rem; }
-    .section-heading p, .community-panel > p, .resource p, .app-panel p { color: var(--muted); }
+    .solid { background: var(--navy); color: var(--white); }
+    .solid:hover { background: #2b3d68; }
+    .outline { background: transparent; border-color: #9fa9bd; color: var(--navy); }
+    .outline:hover { background: #edf0f7; }
+    .hero-art { display: grid; place-items: center; min-height: 345px; position: relative; }
+    .hero-art::before { content: ""; position: absolute; inset: -9% -8%; background: repeating-linear-gradient(45deg, #eac3752e 0 1px, transparent 1px 38px), repeating-linear-gradient(-45deg, #eac3752e 0 1px, transparent 1px 38px); mask-image: radial-gradient(ellipse, #000 16%, transparent 69%); }
+    .app-frame { width: min(100%, 310px); aspect-ratio: 1 / 1; display: grid; place-items: center; position: relative; background: radial-gradient(ellipse at 50% 19%, #41517d 0%, #1b2748 70%); border: 1px solid #c3a56b; border-radius: 48% 48% 1.75rem 1.75rem / 43% 43% 1.75rem 1.75rem; box-shadow: 0 0 0 9px #f2ce8012, 0 24px 60px #0b102573; }
+    .app-frame::before { content: ""; position: absolute; inset: 9px; border: 1px solid #b9a57b66; border-radius: inherit; }
+    .app-frame img { width: 55%; height: auto; border-radius: 23%; box-shadow: 0 16px 36px #0b10258a; }
+    .section { padding-block: clamp(2.6rem, 6vw, 4.5rem); }
+    .section-heading { margin-bottom: 1.35rem; }
+    .section-heading p, .community-panel > p, .resource p { color: var(--muted); }
     .section-heading p, .community-panel > p { margin-top: .55rem; }
-    .resources { display: grid; gap: .7rem; }
-    .resource { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
-    .resource h3 { font-size: 1.23rem; }
-    .resource p { margin-top: .25rem; }
-    .resource-icon { width: 48px; height: 48px; display: grid; place-items: center; align-self: start; background: #edf0e7; border-radius: .6rem; font: 700 .72rem/1 "Outfit", system-ui, sans-serif; letter-spacing: .02em; }
-    .resource-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
-    .app-panel { border: 1px solid #d4ded3; border-radius: 1rem; background: #edf2e9; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(1rem, 3vw, 2rem); padding: clamp(1.2rem, 4vw, 2.3rem); }
-    .app-identity { display: flex; gap: .8rem; align-items: center; }
-    .app-identity h2 { font: 700 1.65rem/1.15 "Outfit", system-ui, sans-serif; }
-    .app-icon { width: 57px; height: 57px; border-radius: .75rem; font-size: 1.55rem; }
-    .platform { color: var(--muted); font: 500 .92rem "Outfit", system-ui, sans-serif; }
-    .community { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.1rem; }
+    .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .resource { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem; padding: .9rem 1.05rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--white); }
+    .resource.empty { grid-column: 1 / -1; }
+    .resource h3 { font-size: 1.08rem; text-wrap: wrap; }
+    .resource p { margin-top: .25rem; font-size: .9rem; }
+    .resource-icon { width: 43px; height: 43px; display: grid; place-items: center; align-self: start; background: #edf0f7; border-radius: .6rem; font: 700 .72rem/1 "Outfit", system-ui, sans-serif; letter-spacing: .02em; }
+    .resource-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .resource-reader { grid-template-columns: auto 1fr; align-content: start; padding: 1.2rem; border-color: #d5dbea; background: #f8faff; }
+    .resource-reader .resource-icon { background: #e2e8fa; }
+    .resource-reader h3 { font-size: 1.25rem; }
+    .resource-reader .resource-actions { grid-column: 2; }
+    .community { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; gap: 1.1rem; padding-top: 0; }
     .community-panel { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.2rem, 4vw, 2rem); min-width: 0; }
     .community-panel h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); }
     .dua-panel { background: #f4edda; border-color: #e4d7b9; position: relative; }
@@ -143,6 +136,15 @@
     .form-status:not(:empty), .copy-status:not(:empty) { margin-top: .5rem; font-weight: 600; }
     details { margin-top: .8rem; }
     summary { cursor: pointer; font-weight: 700; }
+    .comment-actions { margin-top: .95rem; }
+    .comment-list { display: grid; gap: .85rem; margin-block: 1rem; }
+    .comment-list:empty { margin: 0; }
+    .visitor-comment { border: 1px solid #e0e3ed; border-radius: .65rem; padding: .9rem 1rem; background: #fafbfe; }
+    .visitor-comment header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; }
+    .visitor-comment header a { font-weight: 700; overflow-wrap: anywhere; }
+    .visitor-comment time, .comment-permalink { color: var(--muted); font-size: .86rem; }
+    .visitor-comment p { margin-block: .4rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #more-comments { margin-top: .4rem; }
     footer { background: var(--deep); color: var(--white); }
     .footer-inner { padding-block: 1.65rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; font-size: .94rem; color: #e1e7df; }
     footer strong { color: var(--gold); font: 700 1.25rem "Outfit", system-ui, sans-serif; }
@@ -158,27 +160,22 @@
     #reader-status:not(:empty) { padding: .45rem 1rem; }
     .reader-page { padding: .7rem; background: #e6ebe5; }
     .reader-page canvas { display: block; margin: auto; max-width: 100%; height: auto; }
-    @media (max-width: 780px) {
-      .hero-inner { min-height: auto; grid-template-columns: 1.1fr .9fr; gap: 1rem; }
-      .app-panel { grid-template-columns: 1fr auto; }
-      .app-panel p { grid-column: 1 / -1; grid-row: 2; }
-      .resource { grid-template-columns: auto 1fr; }
+    @media (max-width: 900px) {
+      .resource { grid-template-columns: auto minmax(0, 1fr); }
       .resource-actions { grid-column: 2; }
     }
-    @media (max-width: 580px) {
+    @media (max-width: 680px) {
       .wrap { width: calc(100% - 2rem); }
-      .top-inner { gap: .25rem; align-items: flex-start; flex-direction: column; padding-top: .7rem; padding-bottom: .27rem; }
-      nav { gap: 1.25rem; }
+      .top-inner { min-height: 0; gap: .2rem; align-items: flex-start; flex-direction: column; padding-top: .65rem; padding-bottom: .3rem; }
+      nav { gap: clamp(.65rem, 4vw, 1.25rem); }
       .hero-inner, .community { grid-template-columns: 1fr; }
-      .hero-inner { padding-block: 2.65rem 1.3rem; }
-      .hero-art { min-height: 220px; }
-      .arch { width: 185px; height: 198px; padding: 6px; }
-      .large-star { font-size: 3.5rem; }
-      .book i { height: 32px; }
-      .app-panel { grid-template-columns: 1fr; }
-      .app-panel .button { justify-self: start; }
-      .resource { gap: .7rem; padding: .85rem; }
-      .resource-actions { grid-column: 1 / -1; }
+      .hero-inner { gap: 1.5rem; padding-block: 2rem; }
+      .hero-art { min-height: 0; }
+      .app-frame { width: min(48vw, 195px); }
+      .resources { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 370px) {
+      .resource .resource-actions { grid-column: 1 / -1; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -187,10 +184,10 @@
   <a class="skip" href="#main">মূল বিষয়লৈ যাওক</a>
   <header class="top">
     <div class="wrap top-inner">
-      <a class="brand" href="./" aria-label="Islam114 · মূল পৃষ্ঠা"><span class="mark" aria-hidden="true">✦</span><span lang="en">Islam114</span></a>
+      <a class="brand" href="./" aria-label="Islam114 · মূল পৃষ্ঠা"><img class="mark" src="islam114-icon.png" width="38" height="38" alt=""><span lang="en">Islam114</span></a>
       <nav aria-label="প্ৰধান মেনু">
+        <a href="#app">Android এপ</a>
         <a href="#library">পাঠাগাৰ</a>
-        <a href="#app">এপ</a>
         <a href="#comments">মন্তব্য</a>
         <a href="#dua">দুআ</a>
       </nav>
@@ -198,19 +195,21 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="title">
+    <section class="hero" id="app" aria-labelledby="title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="greeting">আছছালামু আলাইকুম ৱা ৰাহমাতুল্লাহি ৱা বাৰাকাতুহু</p>
-          <h1 id="title">অসমীয়া ইছলামিক<br>পাঠাগাৰ</h1>
-          <p class="hero-intro">অসমীয়া মুছলমান ভাই-ভনীসকলৰ বাবে কুৰআনৰ অসমীয়া লিপ্যন্তৰ, পঢ়াৰ সামগ্ৰী আৰু Islam114 এপ।</p>
+          <h1 id="title" lang="en">Islam114</h1>
+          <p class="hero-subtitle">Android এপ আৰু অসমীয়া ইছলামিক পাঠাগাৰ</p>
+          <p class="hero-intro">কুৰআন, হাদীছ, নামাজৰ সময়, কিবলাৰ দিশ আৰু তছবীহ একেটা এপতে। নিজৰ টোকা ৰাখিবলৈ ব্যক্তিগত ডায়েৰীও আছে।</p>
           <div class="actions">
-            <a class="button gold" href="#library">পাঠাগাৰ চাওক <span aria-hidden="true">↓</span></a>
-            <a class="button light-outline" href="https://azaharapps-786.github.io/Islam114-downloads/">Android এপ ডাউনলোড <span aria-hidden="true">↗</span></a>
+            <a class="button gold" id="apk-download" href="https://github.com/azaharapps-786/Islam114-downloads/releases/latest/download/app-release.apk">Android এপ ডাউনলোড <span aria-hidden="true">↓</span></a>
+            <a class="button light-outline" href="#library">পাঠাগাৰ চাওক <span aria-hidden="true">↓</span></a>
           </div>
+          <a class="install-link" href="https://azaharapps-786.github.io/Islam114-downloads/">এপটো কেনেকৈ ইনষ্টল কৰিব</a>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="arch"><div class="arch-inner"><span class="large-star">✧</span><span class="small-star a">✦</span><span class="small-star b">✧</span><span class="small-star c">✦</span><div class="book"><i></i><i></i></div></div></div>
+          <div class="app-frame"><img src="islam114-icon.png" width="192" height="192" alt=""></div>
         </div>
       </div>
     </section>
@@ -231,28 +230,17 @@
       </div>
     </section>
 
-    <section class="wrap app-panel" id="app" aria-labelledby="app-title">
-      <div class="app-identity">
-        <div class="app-icon" aria-hidden="true">✦</div>
-        <div><h2 id="app-title" lang="en">Islam114</h2><span class="platform" lang="en">Android</span></div>
-      </div>
-      <p>কুৰআন, হাদীছ, নামাজৰ সময়, কিবলাৰ দিশ আৰু তছবীহ একেটা এপতে। নিজৰ টোকা লিখি ৰাখিবলৈ ব্যক্তিগত ডায়েৰীৰ সুবিধাও আছে।</p>
-      <a class="button solid" href="https://azaharapps-786.github.io/Islam114-downloads/">এপ ডাউনলোড <span aria-hidden="true">↗</span></a>
-    </section>
-
     <div class="wrap community section">
       <section class="community-panel" id="comments" aria-labelledby="comments-title">
-        <h2 id="comments-title">মন্তব্য লিখক</h2>
-        <p>আপোনাৰ মতামত, পৰামৰ্শ বা কিবা ভুল দেখিলে আমাক জনাওক।</p>
-        <p class="form-note" id="comment-pending">মন্তব্য পঠোৱাৰ সুবিধা সোনকালে মুকলি কৰা হ’ব।</p>
-        <form method="post" data-message-form hidden>
-          <input type="hidden" name="type" value="Website comment">
-          <label>নাম (ঐচ্ছিক)<input name="name" autocomplete="name" maxlength="100"></label>
-          <label>আপোনাৰ মন্তব্য<textarea name="message" rows="4" required maxlength="1500"></textarea></label>
-          <p class="form-note">আপোনাৰ বাৰ্তাটো কেৱল চাইট পৰিচালকে পাব।</p>
-          <button class="button solid" type="submit">মন্তব্য পঠাওক <span aria-hidden="true">↗</span></button>
-          <p class="form-status" role="status"></p>
-        </form>
+        <h2 id="comments-title">ৰাজহুৱা মন্তব্য</h2>
+        <p>আপোনাৰ মতামত, পৰামৰ্শ বা কিবা ভুল দেখিলে আমাক জনাওক। মন্তব্য সকলোৱে পঢ়িব পাৰে।</p>
+        <div class="comment-actions">
+          <a class="button solid" id="write-comment" href="https://github.com/azaharapps-786/azaharapps-786.github.io/issues/1#issue-comment-box">মন্তব্য লিখক</a>
+        </div>
+        <p class="form-note">মন্তব্য বা উত্তৰ লিখিবলৈ GitHub একাউণ্টত ছাইন ইন কৰক। সময় ভাৰতীয় মান সময়ত দেখুওৱা হৈছে।</p>
+        <div class="comment-list" id="comment-list" aria-label="দৰ্শকৰ মন্তব্য"></div>
+        <p class="form-note" id="comments-status" role="status">মন্তব্য পঢ়িবলৈ GitHubত মন্তব্যৰ পৃষ্ঠাটো খোলক।</p>
+        <button class="button outline" type="button" id="more-comments" hidden>আৰু মন্তব্য চাওক</button>
       </section>
       <section class="community-panel dua-panel" id="dua" aria-labelledby="dua-title">
         <span class="dua-star" aria-hidden="true">✧</span>
@@ -267,7 +255,7 @@
             <input type="hidden" name="type" value="Dua message">
             <label>আপোনাৰ বাৰ্তা<textarea name="message" rows="3" required maxlength="1000"></textarea></label>
             <p class="form-note">আপোনাৰ বাৰ্তাটো কেৱল চাইট পৰিচালকে পাব।</p>
-            <button class="button solid" type="submit">বাৰ্তা পঠাওক <span aria-hidden="true">↗</span></button>
+            <button class="button solid" type="submit">বাৰ্তা পঠাওক</button>
             <p class="form-status" role="status"></p>
           </form>
         </details>
@@ -295,7 +283,7 @@
         <span id="page-count"></span>
         <button class="button outline" id="next-page" type="button" aria-label="পিছৰ পৃষ্ঠা">→</button>
       </div>
-      <a id="open-pdf" target="_blank" rel="noopener">নতুন টেবত খোলক ↗</a>
+      <a id="open-pdf" target="_blank" rel="noopener">নতুন টেবত খোলক</a>
       <a id="download-pdf" download>PDF ডাউনলোড ↓</a>
     </div>
     <p id="reader-status" role="status"></p>
@@ -340,7 +328,7 @@
       const actions = element("div", "resource-actions", "");
       const type = file.path.split(".").pop().toUpperCase();
       if (type === "PDF" || type === "HTML") {
-        const read = element("a", "button solid", "অনলাইনত পঢ়ক ↗");
+        const read = element("a", "button solid", "অনলাইনত পঢ়ক");
         read.href = href;
         read.target = "_blank";
         read.rel = "noopener";
@@ -366,6 +354,7 @@
       const icon = element("span", "resource-icon", type.length <= 5 ? type : "FILE");
       icon.setAttribute("aria-hidden", "true");
       const card = element("article", "resource", "");
+      if (type === "PDF" || type === "HTML") card.classList.add("resource-reader");
       card.append(icon, title, actions);
       return card;
     }
@@ -495,9 +484,71 @@
       }
     });
 
+    function showComments() {
+      const list = document.querySelector("#comment-list");
+      const status = document.querySelector("#comments-status");
+      const more = document.querySelector("#more-comments");
+      const thread = "https://github.com/" + settings.commentsRepository + "/issues/" + settings.commentsIssue;
+      const api = "https://api.github.com/repos/" + settings.commentsRepository + "/issues/" + settings.commentsIssue + "/comments";
+      const dateFormat = new Intl.DateTimeFormat("en-GB", {
+        day: "numeric", month: "numeric", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+        timeZone: "Asia/Kolkata"
+      });
+      const months = ["জানুৱাৰী", "ফেব্ৰুৱাৰী", "মাৰ্চ", "এপ্ৰিল", "মে’", "জুন", "জুলাই", "আগষ্ট", "ছেপ্টেম্বৰ", "অক্টোবৰ", "নৱেম্বৰ", "ডিচেম্বৰ"];
+      let nextPage = 1;
+
+      function formatDate(value) {
+        const parts = Object.fromEntries(dateFormat.formatToParts(new Date(value)).map(part => [part.type, part.value]));
+        const date = Number(parts.day) + " " + months[Number(parts.month) - 1] + " " + parts.year;
+        return (date + " · " + parts.hour + ":" + parts.minute).replace(/\d/g, digit => "০১২৩৪৫৬৭৮৯"[digit]);
+      }
+
+      async function loadPage() {
+        more.disabled = true;
+        status.textContent = "মন্তব্য লোড হৈ আছে…";
+        try {
+          const response = await fetch(api + "?per_page=20&page=" + nextPage);
+          if (!response.ok) throw new Error("Comments unavailable");
+          const comments = await response.json();
+          for (const comment of comments) {
+            const author = element("a", "", comment.user.login);
+            author.href = "https://github.com/" + encodeURIComponent(comment.user.login);
+            const date = element("time", "", formatDate(comment.created_at));
+            date.dateTime = comment.created_at;
+            const heading = element("header", "", "");
+            heading.append(author, date);
+            const message = element("p", "", comment.body);
+            const reply = element("a", "comment-permalink", "মন্তব্য চাওক / উত্তৰ লিখক");
+            reply.href = thread + "#issuecomment-" + comment.id;
+            const item = element("article", "visitor-comment", "");
+            item.append(heading, message, reply);
+            list.append(item);
+          }
+          nextPage += 1;
+          more.hidden = !response.headers.get("link")?.includes('rel="next"');
+          more.textContent = "আৰু মন্তব্য চাওক";
+          status.textContent = list.childElementCount ? "" : "এতিয়ালৈকে কোনো মন্তব্য নাই।";
+        } catch {
+          status.textContent = "ইয়াত মন্তব্য লোড কৰিব পৰা নগ’ল। ওপৰৰ GitHub লিংকত মন্তব্য চাব পাৰে।";
+          more.hidden = false;
+          more.textContent = "আকৌ চেষ্টা কৰক";
+        } finally {
+          more.disabled = false;
+        }
+      }
+
+      more.addEventListener("click", loadPage);
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadPage();
+      }, { rootMargin: "240px" });
+      observer.observe(document.querySelector("#comments"));
+    }
+
     function enableMessages() {
       if (!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(settings.formEndpoint)) return;
-      document.querySelector("#comment-pending").hidden = true;
       document.querySelector("#dua-message").hidden = false;
       for (const form of document.querySelectorAll("[data-message-form]")) {
         form.hidden = false;
@@ -534,6 +585,7 @@
     }
 
     showLibrary();
+    showComments();
     enableMessages();
   </script>
 </body>
